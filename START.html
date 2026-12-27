@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>烬雪令 · v4.0</title>
+<link rel="stylesheet" href="./v2.css">
+<link rel="stylesheet" href="./v3-shell.css">
+<link rel="stylesheet" href="./v4-shell.css">
+<link rel="stylesheet" href="./v4-battle.css">
+<link rel="stylesheet" href="./chamber.css">
+<script defer src="./v2-inventory.js"></script>
+<script defer src="./v2-data.js"></script>
+<script defer src="./v3-inventory.js"></script>
+<script defer src="./v3-assets.js"></script>
+<script defer src="./v4-assets.js"></script>
+<script defer src="./v4-save.js"></script>
+<script defer src="./v4-cinema.js"></script>
+<script defer src="./v4-battle-core.js"></script>
+<script defer src="./v4-audio.js"></script>
+<script defer src="./v4-vfx.js"></script>
+<script defer src="./v4-battle.js"></script>
+<script defer src="./media/chamber-manifest.js"></script>
+<script defer src="./chamber.js"></script>
+<script defer src="./v2-chamber-adapter.js"></script>
+<script defer src="./v4-app.js"></script>
+</head>
+<body data-build="v4-p0">
+<a class="skip-to" href="#deck">跳到当前界面</a>
+<div class="shell" id="shell">
+ <header class="mast">
+  <div class="mast-name"><span class="crest" aria-hidden="true">烬</span><div><strong>烬雪令</strong><small>大雍 · 永晦三年</small></div></div>
+  <div class="mast-rank"><span>玄衣暗阁</span><strong>镇国长公主 · 萧明烬</strong></div>
+  <div class="mast-tools">
+   <div class="edict-wallet"><span aria-hidden="true">◇</span><span>暗阁密令</span><strong id="wallet">20</strong></div>
+   <button id="sound" type="button" aria-pressed="false">声音关</button>
+   <button id="motion" type="button" aria-pressed="false">动效</button>
+  </div>
+ </header>
+ <nav class="primary" aria-label="暗阁总控台">
+  <button type="button" data-route="edict" aria-current="page"><span aria-hidden="true">壹</span><strong>玄衣敕令</strong><small>点将</small></button>
+  <button type="button" data-route="war"><span aria-hidden="true">贰</span><strong>武装交涉</strong><small>掩体战</small></button>
+  <button type="button" data-route="chamber"><span aria-hidden="true">叁</span><strong>雪夜暖阁</strong><small>阁中密议</small></button>
+  <button type="button" data-route="roster"><span aria-hidden="true">肆</span><strong>暗阁名录</strong><small>六卷</small></button>
+ </nav>
+ <main id="deck" tabindex="-1" aria-label="当前暗阁界面"></main>
+ <footer class="colophon"><span class="v4-preview-band">P0 独立试战候选　·　雪还没有停</span><span id="storage-status" role="status"></span><a href="./资产图鉴.html">资产图鉴</a></footer>
+</div>
+<main class="v3-arena-mount" id="v3-arena-mount" tabindex="-1" aria-label="武装交涉 全屏战场" hidden></main>
+<dialog class="movie v3-reel v4-reel" id="movie" aria-labelledby="movie-caption">
+ <div class="movie-surface" aria-hidden="true">
+  <div class="v3-planes">
+   <img class="v3-far" alt="">
+   <div class="v3-fog"></div>
+   <img class="v3-near" alt="">
+   <div class="v3-lines"></div>
+   <canvas class="v3-movie-fx" aria-hidden="true"></canvas>
+  </div>
+ </div>
+ <div class="movie-copy"><p id="movie-kind"></p><h2 id="movie-caption"></h2></div>
+ <button id="movie-skip" type="button">跳过 <span aria-hidden="true">»</span></button>
+</dialog>
+<noscript>请允许浏览器运行本地脚本，再打开此入口。</noscript>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>烬雪令 · 玄衣图鉴</title>
+<link rel="stylesheet" href="./v2.css">
+<style>
+ .gallery-shell{width:min(1400px,calc(100% - 30px));margin:0 auto;padding-bottom:30px}
+ .gallery-head{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--edge);padding:.8rem 0}
+ .gallery-head a{white-space:nowrap}.gallery-hero{display:flex;align-items:end;justify-content:space-between;gap:9px;padding:clamp(17px,5vw,45px) 0 12px}
+ .gallery-hero h1{font:750 clamp(2rem,6vw,4.45rem) var(--serif);margin:.12em 0;color:#f4d3ac;letter-spacing:.13em}
+ .gallery-controls{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.gallery-controls button{min-height:36px;padding:.37em .59em;font-size:.75rem}
+ .gallery-controls button[aria-pressed=true]{background:#633537;border-color:#d0a27b;color:#ffe8c6}
+ .art-section{padding:18px 0 20px;border-top:1px solid var(--edge)}.art-section header{display:flex;justify-content:space-between;align-items:baseline;gap:7px}.art-section h2{font:750 1.4rem var(--serif);margin:0 0 .45em;color:#e8bd97}.art-section header small{font-size:.7rem;color:#c1a598}
+ .art-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:9px}.art-grid[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .art-card{display:block;text-align:left;padding:0;min-width:0;overflow:hidden;background:#211a24;border-color:#ad81557a}.art-card:disabled{opacity:.84}
+ .art-mat{display:grid;place-items:center;width:100%;height:clamp(100px,17vw,250px);position:relative;overflow:hidden;color:#c6ad98;font-size:.74rem;letter-spacing:.15em;background:#17141d}
+ .art-mat.alpha{background:conic-gradient(#22232d 25%,#292a34 0 50%,#22232d 0 75%,#292a34 0) 0 0/20px 20px}
+ [data-mat=light] .art-mat.alpha{background:conic-gradient(#d6cfbb 25%,#efeadc 0 50%,#d6cfbb 0 75%,#efeadc 0) 0 0/20px 20px}
+ .art-mat img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;padding:6px}.art-mat:not(.alpha) img{object-position:center;padding:0}
+ .art-info{padding:.48em .54em;display:flex;justify-content:space-between;gap:5px;color:#ddc1a5;font-size:.77rem}.art-info small{color:#b8a59b;white-space:nowrap}
+ .art-view{color:#f0dcc2;background:#191520;width:min(900px,calc(100% - 23px));max-height:96dvh;border:1px solid #c49a71;border-radius:5px;padding:0;overflow:auto}
+ .art-view::backdrop{background:#100e16e8}.art-view header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px}
+ .art-view .art-mat{height:min(73dvh,800px)}.art-view p{padding:0 14px;font-size:.76rem;color:#bcaa9c;letter-spacing:.04em}
+ @media(max-width:480px){.gallery-shell{width:calc(100% - 18px)}.art-grid,.art-grid[data-n="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}.art-info{font-size:.67rem}.gallery-hero{align-items:start}.art-mat{height:126px}}
+
+ .art-view .art-mat{position:relative}
+ .art-view .catalogue-media{width:100%;max-height:75dvh;object-fit:contain}
+ .art-view .art-mat.audio-preview{height:116px}
+ .art-view .art-mat audio{width:min(100% - 16px,450px)}
+ .art-card[data-type]:not([data-type=image]) .art-mat{height:100px;background:radial-gradient(ellipse at 48% 18%,#4b2d31,#1c1822);border-bottom:1px solid #8b684077}
+ .art-info{overflow-wrap:anywhere}
+
+</style>
+<script defer src="./v2-inventory.js"></script>
+<script defer src="./v2-data.js"></script>
+<script defer src="./v3-inventory.js"></script>
+<script defer src="./v3-assets.js"></script>
+<script defer src="./v4-assets.js"></script>
+<script defer src="./v4-gallery.js"></script>
+</head>
+<body>
+<div class="gallery-shell" id="gallery">
+ <header class="gallery-head"><div class="mast-name"><span class="crest" aria-hidden="true">烬</span><div><strong>烬雪令</strong><small>玄衣暗阁 · 图档</small></div></div><a href="./P0_试战候选.html">回暗阁总控台</a></header>
+ <main>
+  <header class="gallery-hero"><div><p class="kicker">朱门雪事 · P0 实盘图档</p><h1>玄衣图鉴</h1><p id="catalog-count" class="chapter-deck"></p></div>
+   <div class="gallery-controls" aria-label="换衬检查"><button type="button" data-mat="dark" aria-pressed="true">墨衬</button><button type="button" data-mat="light" aria-pressed="false">绢衬</button></div></header>
+  <div id="art-notebooks"></div>
+ </main>
+</div>
+<dialog class="art-view" id="art-view" aria-labelledby="view-title">
+ <header><strong id="view-title"></strong><button type="button" id="view-close">返回图鉴</button></header>
+ <div class="art-mat" id="view-mat"></div><p id="view-info"></p>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/* P0 candidate shell changes, leaving the v3 design files intact. */
+#storage-status{min-width:0;color:#e2bf99;font-size:.69rem}
+.v4-archive-note{color:#e4c299!important;font-size:.72rem}
+.v4-reel[data-voice-tail=playing] .movie-video{filter:brightness(.92)}
+.v4-preview-band{font-size:.64rem;color:#9f8c78;letter-spacing:.08em}
+body:has(.shell[data-route="chamber"]){overflow:hidden;height:100dvh}
+.shell[data-route="chamber"]{height:100dvh;min-height:0!important;display:flex;flex-direction:column;overflow:hidden}
+.shell[data-route="chamber"] #deck{flex:1 1 auto;min-height:0!important;height:auto!important;padding:0!important;overflow:hidden;display:flex;flex-direction:column}
+.shell[data-route="chamber"] .v2-chamber-host{flex:1 1 auto;min-height:0!important;height:100%!important;overflow:hidden}
+.shell[data-route="chamber"] .mast,
+.shell[data-route="chamber"] .primary,
+.shell[data-route="chamber"] .colophon{display:none!important}
+@media(max-width:590px){#storage-status{max-width:155px}}
