@@ -36,6 +36,14 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--amber);outline-offs
 .v5-world .v5-action-video.is-visible{opacity:1}
 .v5-world .v5-warm{z-index:4;mix-blend-mode:soft-light;opacity:.17;pointer-events:none;
   background:radial-gradient(ellipse at 88% 57%,rgba(237,126,55,.32),transparent 36%);animation:v5-breathe 3.8s ease-in-out infinite}
+.v5-veil{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse at 50% 48%,rgba(198,220,235,.22),rgba(11,16,22,.72) 72%,rgba(5,7,10,.9));
+  transition:opacity .14s cubic-bezier(.2,.7,.2,1)}
+.v5-veil.is-flash{opacity:.78;transition:none}
+.v5-aim-svg{position:absolute;inset:0;width:100%;height:100%;z-index:11;pointer-events:none;overflow:visible}
+.v5-aim-path{fill:none;stroke:rgba(240,204,132,.88);stroke-width:2.5;stroke-dasharray:8 6;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(235,176,84,.65))}
+.v5-aim-path.is-locked{stroke:#fff0be;stroke-width:3;stroke-dasharray:none;filter:drop-shadow(0 0 10px rgba(248,200,104,.9))}
+.v5-aim-dot{fill:#fff2c8;stroke:#8f242c;stroke-width:2;filter:drop-shadow(0 0 8px rgba(248,196,96,.85))}
 @keyframes v5-breathe{0%,100%{opacity:.12}45%{opacity:.21}72%{opacity:.15}}
 .v5-fx,#v5-fx,.v5-fx canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block;z-index:5}
 .v5-targets{position:absolute;inset:0;z-index:6;pointer-events:none}
@@ -168,6 +176,9 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--amber);outline-offs
 .v5-noscript{position:absolute;z-index:99;inset:45% 0 auto;text-align:center;color:#efce99}
 .v5-noscript a{display:block;margin:10px}
 .v5-stage.is-paused .v5-warm,.v5-stage[data-paused="true"] .v5-warm{animation-play-state:paused}
+.v5-stage.is-embed .v5-exit{display:none}
+.v5-stage.is-embed .v5-top-left{border-left:0;padding-left:0}
+.v5-stage.is-embed .v5-title{margin-left:208px;opacity:.88}
 @media (max-width:1100px){
  .v5-bossbar{max-width:calc(100vw - 440px);width:39.5vw}
  .v5-hint{right:1px;bottom:calc(var(--card-h) + 14px);max-width:40vw;min-width:0}

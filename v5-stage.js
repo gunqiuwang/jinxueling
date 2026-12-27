@@ -43,10 +43,29 @@ const bridge={ready:false,armed:false,opacity:0,headTime:null,previous:null,cycl
 const actionStills=Object.fromEntries(actionKeys.map(k=>[k,img('v5-action-still',world,still[k])]));
 const actionVideos=Object.fromEntries(actionKeys.map(k=>[k,video('v5-action-video',world)]));
 let actionStill=null;const stillReady=Object.fromEntries(actionKeys.map(k=>[k,false]));for(const [k,el] of Object.entries(actionStills)){el.decoding='async';el.decode().then(()=>{stillReady[k]=true}).catch(()=>{});}
-const warm=$('div','v5-warm',world),cv=$('canvas','v5-fx',world);cv.id='v5-fx';cv.setAttribute('aria-hidden','true');
+const warm=$('div','v5-warm',world),veil=$('div','v5-veil',world),cv=$('canvas','v5-fx',world);cv.id='v5-fx';cv.setAttribute('aria-hidden','true');
+const aimSvg=document.createElementNS('http://www.w3.org/2000/svg','svg');aimSvg.setAttribute('class','v5-aim-svg');aimSvg.setAttribute('aria-hidden','true');
+const aimPath=document.createElementNS('http://www.w3.org/2000/svg','path');aimPath.setAttribute('class','v5-aim-path');
+const aimDot=document.createElementNS('http://www.w3.org/2000/svg','circle');aimDot.setAttribute('class','v5-aim-dot');aimDot.setAttribute('r','7');
+aimSvg.append(aimPath,aimDot);aimSvg.style.display='none';
+if(location.search.includes('embed=1'))root.classList.add('is-embed');
+function flashVeil(){if(reduced())return;veil.classList.add('is-flash');void veil.offsetWidth;requestAnimationFrame(()=>veil.classList.remove('is-flash'))}
+function updateAim(ev){
+ if(!drag||!drag.moved){aimSvg.style.display='none';return}
+ const r=root.getBoundingClientRect(),cr=cardEls[drag.i].getBoundingClientRect();
+ const x0=cr.left+cr.width/2-r.left,y0=cr.top+12-r.top;
+ const hitIdx=dropTarget(ev.clientX,ev.clientY,drag.i);
+ const x1=ev.clientX-r.left,y1=ev.clientY-r.top;
+ const cx=(x0+x1)/2,cy=Math.min(y0,y1)-Math.max(46,Math.abs(x1-x0)*0.16);
+ aimPath.setAttribute('d',`M ${x0.toFixed(1)} ${y0.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`);
+ aimPath.classList.toggle('is-locked',hitIdx>=0);
+ aimDot.setAttribute('cx',x1.toFixed(1));aimDot.setAttribute('cy',y1.toFixed(1));
+ aimSvg.style.display='block';
+}
+function hideAim(){aimSvg.style.display='none';aimPath.classList.remove('is-locked')}
 const targets=$('div','v5-targets',world);
 const targetEls=Array.from({length:6},(_,i)=>{const e=button('v5-target',targets,'');e.dataset.slot=i;e.setAttribute('aria-label',i<4?name[s.squad[i].id]:i===4?name.enemy_guard:name.enemy_marshal);return e});
-const hud=$('div','v5-hud'),tl=$('div','v5-top-left',hud),exit=$('a','v5-exit',tl,'‹ 暗阁');exit.href='./START.html';
+const hud=$('div','v5-hud'),tl=$('div','v5-top-left',hud),exit=$('a','v5-exit',tl,'‹ 暗阁');exit.href='./START.html';root.append(aimSvg);
 const title=$('span','v5-title',tl,'雪夜叩阙 · 01:00');
 const bossbar=$('div','v5-bossbar',hud),bossName=$('div','v5-bossname',bossbar,'血铠玄煞 ');$('small','',bossName,'永晦禁卫 · 玖拾阶');
 bossbar.tabIndex=0;bossbar.setAttribute('role','button');bossbar.setAttribute('aria-label','选择血铠玄煞');
@@ -127,13 +146,14 @@ function probeMedia(now){
 }
 function uiScene(k){scene=k;root.dataset.scene=actionKeys.includes(k)?'clash-'+k:k;placeTargets()}
 function stopActionVideos(){for(const k of actionKeys){pauseVideo(sources[k].el);showVideo(sources[k],false);resetTime(sources[k].el)}}
-function finishAction(why='normal'){if(!activeAction)return;activeAction=null;stopActionVideos();if(actionStill){if(why==='replace'||why==='film'){actionStill.style.transition='none';actionStill.classList.remove('is-visible');void actionStill.offsetWidth;actionStill.style.transition=''}else actionStill.classList.remove('is-visible');actionStill=null;}root.dataset.actionMode='none';uiScene('standoff');syncLoop()}
+function finishAction(why='normal'){if(!activeAction)return;activeAction=null;stopActionVideos();flashVeil();if(actionStill){if(why==='replace'||why==='film'){actionStill.style.transition='none';actionStill.classList.remove('is-visible');void actionStill.offsetWidth;actionStill.style.transition=''}else actionStill.classList.remove('is-visible');actionStill=null;}root.dataset.actionMode='none';uiScene('standoff');syncLoop()}
 function showAction(key,actionId){
  if(done||film||queuedFilm||clashSeen.has(key+':'+actionId))return;
  if(activeAction?.key==='huo'&&activeAction.startTick===s.t&&key==='xielin')return;
  clashSeen.add(key+':'+actionId);
  if(key==='xielin')metrics.slashScenes++;else metrics.shieldScenes++;
  if(activeAction)finishAction('replace');
+ else flashVeil();
  const source=sources[key],usable=source.ready&&!auto;
  activeAction={key,actionId,startTick:s.t,elapsed:0,ends:usable?Math.min(4600,Math.max(850,(Number.isFinite(source.el.duration)?source.el.duration*1000:3600)+430))/sp:(auto?420:850),video:usable};
  actionStill=actionStills[key];for(const [k,el] of Object.entries(actionStills))if(k!==key){el.style.transition='none';el.classList.remove('is-visible');void el.offsetWidth;el.style.transition=''}actionStill.classList.remove('is-visible');
@@ -249,17 +269,18 @@ function dropTarget(x,y,i){
 function onPointerMove(ev){
  if(drag?.p!==ev.pointerId)return;
  if(!drag.moved&&Math.hypot(ev.clientX-drag.x,ev.clientY-drag.y)>10){drag.moved=true;select(drag.i);cardEls[drag.i].classList.add('is-dragging')}
+ if(drag.moved)updateAim(ev);
 }
 function onPointerUp(ev){
  if(drag?.p!==ev.pointerId)return;
- const d=drag,e=cardEls[d.i];drag=null;e.classList.remove('is-dragging');try{e.releasePointerCapture(ev.pointerId)}catch{};
+ const d=drag,e=cardEls[d.i];drag=null;hideAim();e.classList.remove('is-dragging');try{e.releasePointerCapture(ev.pointerId)}catch{};
  if(!(d.moved||Math.hypot(ev.clientX-d.x,ev.clientY-d.y)>10))return;
  suppressClick={i:d.i,until:performance.now()+450};ev.preventDefault();
  if(!cast(d.i,dropTarget(ev.clientX,ev.clientY,d.i),'drag'))select(-1)
 }
 function onPointerCancel(ev){
  if(!drag||ev.pointerId!==drag.p)return;
- cardEls[drag.i].classList.remove('is-dragging');drag=null;select(-1)
+ hideAim();cardEls[drag.i].classList.remove('is-dragging');drag=null;select(-1)
 }
 // Chrome can lose pointer capture while a button transforms on drag. Document
 // capture keeps the same physical pointer id alive until UP/CANCEL, including touch.

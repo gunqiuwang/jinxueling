@@ -147,7 +147,7 @@ function showV5War(){
  running=true;returnReceipt=null;field.replaceChildren();showField(true);field.focus({preventScroll:true});
  const wrap=doc('div',{class:'v5-embed-wrap'});
  wrap.style.cssText='position:relative;width:100%;height:100%;background:#0b1015;overflow:hidden';
- const frame=doc('iframe',{src:'./V5_雪夜叩阙.html',title:'武装交涉 · 雪夜叩阙',allow:'autoplay'});
+ const frame=doc('iframe',{src:'./V5_雪夜叩阙.html?embed=1',title:'武装交涉 · 雪夜叩阙',allow:'autoplay'});
  frame.style.cssText='width:100%;height:100%;border:0;display:block;background:#0b1015';
  const bar=doc('div',{class:'v5-embed-bar'});
  bar.style.cssText='position:fixed;left:18px;top:44px;z-index:50;display:flex;gap:8px;align-items:center;pointer-events:auto';
