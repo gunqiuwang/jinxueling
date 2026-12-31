@@ -141,20 +141,25 @@ function makeMovie(payload,done){
  const resume=()=>{reelOpen=false;audio?.duck?.(false);if(e===routeEpoch&&running)settle();};
  effect.then(resume,resume);return effect;
 }
-let warMode='v5';
+let warMode='v5', warStage='s1';
 function showV5War(){
  if(route!=='war')return;
  running=true;returnReceipt=null;field.replaceChildren();showField(true);field.focus({preventScroll:true});
  const wrap=doc('div',{class:'v5-embed-wrap'});
  wrap.style.cssText='position:relative;width:100%;height:100%;background:#0b1015;overflow:hidden';
- const frame=doc('iframe',{src:'./V5_雪夜叩阙.html?embed=1',title:'武装交涉 · 雪夜叩阙',allow:'autoplay'});
+ const src=warStage==='s2'?'./V5_锦衣诏狱.html?embed=1':'./V5_雪夜叩阙.html?embed=1';
+ const frame=doc('iframe',{src,title:warStage==='s2'?'武装交涉 · 锦衣诏狱':'武装交涉 · 雪夜叩阙',allow:'autoplay'});
  frame.style.cssText='width:100%;height:100%;border:0;display:block;background:#0b1015';
  const bar=doc('div',{class:'v5-embed-bar'});
- bar.style.cssText='position:fixed;left:18px;top:44px;z-index:50;display:flex;gap:8px;align-items:center;pointer-events:auto';
+ bar.style.cssText='position:fixed;left:18px;top:44px;z-index:50;display:flex;gap:6px;align-items:center;pointer-events:auto';
  const back=button('‹ 回暗阁','v5-back-hub',()=>navigate(returnHub==='war'?'edict':returnHub));
- const sw=button('切换经典掩体版(V4)','v5-switch-v4',()=>{warMode='v4';stop();beginWar();});
- for(const b of [back,sw])b.style.cssText='padding:4px 10px;font:12px/1.2 "Noto Serif SC",serif;color:#e6d0a6;background:rgba(14,11,15,.72);border:1px solid rgba(205,167,108,.38);border-radius:3px;cursor:pointer;backdrop-filter:blur(6px)';
- bar.append(back,sw);
+ const s1=button('壹·雪夜叩阙','v5-stage-s1',()=>{if(warStage==='s1')return;warStage='s1';stop();beginWar();});
+ const s2=button('贰·锦衣诏狱','v5-stage-s2',()=>{if(warStage==='s2')return;warStage='s2';stop();beginWar();});
+ const sw=button('经典V4','v5-switch-v4',()=>{warMode='v4';stop();beginWar();});
+ for(const b of [back,s1,s2,sw])b.style.cssText='padding:4px 9px;font:12px/1.2 "Noto Serif SC",serif;color:#e6d0a6;background:rgba(14,11,15,.76);border:1px solid rgba(205,167,108,.38);border-radius:3px;cursor:pointer;backdrop-filter:blur(6px)';
+ const activeBtn=warStage==='s2'?s2:s1;
+ activeBtn.style.borderColor='#f0ca7d';activeBtn.style.color='#fff2cc';activeBtn.style.background='rgba(92,34,28,.88)';
+ bar.append(back,s1,s2,sw);
  wrap.append(frame,bar);
  field.append(wrap);
  cleanup=()=>{bar.remove();wrap.remove();};
