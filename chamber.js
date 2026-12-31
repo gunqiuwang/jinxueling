@@ -76,7 +76,7 @@
   function redraw() {
    const actor=media[name];
    q(".jxch-label").textContent=`${actor.name} · ${actor.title}`;
-   line.textContent=reacted?actor.reply:care?"药留下便是。这一回，让我记你的好。":consent?(name==="xielin"?"可以。饰链搭在肩上，你可碰那一段。若不想继续，只管停。":name==="wuming"?"可以。骨铃与银丝都在指间，你若想试，我便不动。说一声停，我便收手。":"可以。我解开金链，你来接。说一声停，我便收手。"):asked?(won?"有折在手，先核印根。伪造御笔的人，明早不敢在殿上看你。":"折子没到手。今夜只能先封口供，别让一句传言盖成铁案。"):actor.line;
+   line.textContent=reacted?actor.reply:care?"药留下便是。这一回，让我记你的好。":consent?(name==="xielin"?"可以。饰链搭在肩上，你可碰那一段。若不想继续，只管停。":name==="wuming"?"可以。骨铃与银丝都在指间，你若想试，我便不动。说一声停，我便收手。":name==="lizheng"?"行，火药壶和肩上的旧疤都在这儿。殿下想碰就碰，叫停我立刻退。":"可以。我解开金链，你来接。说一声停，我便收手。"):asked?(won?"有折在手，先核印根。伪造御笔的人，明早不敢在殿上看你。":"折子没到手。今夜只能先封口供，别让一句传言盖成铁案。"):actor.line;
    result.textContent=decision||(won?"密折已获 · 可核朱印":"密折未获 · 可封存口供");
    q(".jxch-rail").hidden=grip.hidden=bar.hidden=!consent||reacted;
    grip.textContent=actor.gesture+" · 向右拖动";

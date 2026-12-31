@@ -1,5 +1,6 @@
 window.JINXUELING_CHAMBER_MEDIA=Object.freeze({
 xielin:{name:"谢凛",title:"雪刃",poster:"media/chamber/xielin_chamber_16plus.png",idle:"media/chamber/xielin_idle.mp4",react:"media/chamber/xielin_react.mp4",fallback:"01_角色设定图/01_谢凛_雪刃_常态定妆_v1.png",gesture:"理顺肩侧饰链",line:"你肯亲自过问，我自然肯从。只是命令与心愿，你要分清。",reply:"暗卫之令，我接。你的手……我想再留一刻。"},
 peiyanqing:{name:"裴砚清",title:"朱笔",poster:"media/chamber/peiyanqing_chamber_16plus.png",idle:"media/chamber/peiyanqing_idle.mp4",react:"media/chamber/peiyanqing_react.mp4",fallback:"01_角色设定图/03_裴砚清_朱笔_常态定妆_v1.png",gesture:"接住垂下的金丝链",line:"案上是国事，眼镜是私物。前者请问，后者……我愿亲手交给你。",reply:"镜片还在。你倒好，隔着这点金丝，也把我看穿了。"},
-wuming:{name:"无名",title:"银丝",poster:"media/chamber/wuming_chamber_16plus.png",idle:"media/chamber/wuming_idle.mp4",react:"media/chamber/wuming_react.mp4",fallback:"01_角色设定图/06_无名_先生_常态定妆_v2.png",gesture:"轻触镇魂骨铃",line:"纱既掀开了，暗阁里的风声便藏不住。殿下要听真话，还是要我留下来？",reply:"骨铃一响，魂便归你。往后这截冰蚕丝，松紧都由殿下说了算。"}
+wuming:{name:"无名",title:"银丝",poster:"media/chamber/wuming_chamber_16plus.png",idle:"media/chamber/wuming_idle.mp4",react:"media/chamber/wuming_react.mp4",fallback:"01_角色设定图/06_无名_先生_常态定妆_v2.png",gesture:"轻触镇魂骨铃",line:"纱既掀开了，暗阁里的风声便藏不住。殿下要听真话，还是要我留下来？",reply:"骨铃一响，魂便归你。往后这截冰蚕丝，松紧都由殿下说了算。"},
+lizheng:{name:"厉峥",title:"赤枭",poster:"media/chamber/lizheng_chamber_16plus.png",idle:"media/chamber/lizheng_idle.mp4",react:"media/chamber/lizheng_react.mp4",fallback:"01_角色设定图/02_厉峥_赤枭_常态定妆_v1.png",gesture:"扣住铜火药壶赤穗",line:"炭盆太热，还是殿下靠太近了？真要试我胆子，就别半道收手。",reply:"殿下亲自上膛的火，烧到哪儿……厉峥都认。"}
 });

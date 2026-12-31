@@ -12,7 +12,11 @@
   wuming:{name:"无名",look:"掀纱露颜",key:"wuming_unveiled",
    public:"暗阁传的每一句话，都是我亲手剪的线头。殿下想扯断哪一根？",
    secret:"戴了半生黑纱，原是怕人看透心意。今夜既被殿下掀开了，我也不必再装作无名之人。",
-   choice:"告诉我你的真名",end:"真名早埋在永晦旧雪里了。殿下若肯留我，往后便只唤我——你的先生。"}
+   choice:"告诉我你的真名",end:"真名早埋在永晦旧雪里了。殿下若肯留我，往后便只唤我——你的先生。"},
+  lizheng:{name:"厉峥",look:"赤焰焚关",key:"lizheng_crimson",
+   public:"火器库账目我亲手押的，少一两硝石，拿我项上人头填。",
+   secret:"战场上的伤早不疼了。倒是殿下每次盯我的时候，比火铳后坐力还让人喘不过气。",
+   choice:"那你别躲",end:"我从不躲。只要殿下肯下令，这条命和这身火，全归你调遣。"}
  };
  const pick=(looks,key)=>{
   const a=cast[key],short=a.key.substring(key.length+1),slug=a.key.replaceAll("_","-");
