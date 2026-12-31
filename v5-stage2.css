@@ -30,8 +30,8 @@
 }
 .s2-stage.is-embed .v5-exit,
 .s2-stage.is-embed .s2-stage-switch{display:none}
-.s2-stage.is-embed .v5-top-left{border-left:0;padding-left:0;background:none}
-.s2-stage.is-embed .v5-title{margin-left:315px;opacity:.9}
+.s2-stage.is-embed .v5-top-left{border-left:0;padding-left:0;background:none;top:76px;left:18px}
+.s2-stage.is-embed .v5-title{margin-left:0;font-size:12px;opacity:.82}
 .s2-stage.is-clash .s2-enemy-tag{opacity:0;transition:opacity .12s ease}
 .s2-enemy-tag.is-dead{opacity:0}
 .s2-enemy-hp{display:block;height:3px;margin-top:3px;background:rgba(255,255,255,.14);border-radius:1px;overflow:hidden}

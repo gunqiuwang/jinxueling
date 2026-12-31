@@ -177,8 +177,8 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--amber);outline-offs
 .v5-noscript a{display:block;margin:10px}
 .v5-stage.is-paused .v5-warm,.v5-stage[data-paused="true"] .v5-warm{animation-play-state:paused}
 .v5-stage.is-embed .v5-exit{display:none}
-.v5-stage.is-embed .v5-top-left{border-left:0;padding-left:0}
-.v5-stage.is-embed .v5-title{margin-left:315px;opacity:.88}
+.v5-stage.is-embed .v5-top-left{border-left:0;padding-left:0;top:76px;left:18px}
+.v5-stage.is-embed .v5-title{margin-left:0;font-size:12px;opacity:.82}
 @media (max-width:1100px){
  .v5-bossbar{max-width:calc(100vw - 440px);width:39.5vw}
  .v5-hint{right:1px;bottom:calc(var(--card-h) + 14px);max-width:40vw;min-width:0}
