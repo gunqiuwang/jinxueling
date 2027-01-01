@@ -207,13 +207,37 @@ function beginWar(){
 }
 function endWar({record,reward}){
  stop();
- const el=doc('section',{class:'war-report'}),title=record.won?'密折到手':'没有截住密折';
- el.append(label('玄衣暗阁 · 朱门复命',title,record.won?'足以对查三城押印。今夜这道朱门，算是打开了。':'放了队伍回阁，止住口供外泄。没有证据就不能替它作证。'),
-  doc('p',{class:'war-reward'},reward?'获得 '+reward+' 枚免费密令':'本次不记伪折'));
+ const won=!!record.won;
+ const el=doc('section',{class:'war-report war-cinema'+(won?' is-win':' is-lose')}),title=won?'密折到手':'暂退暗阁';
+ const left=doc('div',{class:'war-report-copy'});
+ left.append(label('玄衣暗阁 · 朱门复命',title,won?'三城押印已入掌中。今夜这道朱门，彻底为你敞开了。':'暂收队伍退回暗阁，先封口供，择机再破朱门。'));
+ const meta=doc('div',{class:'war-meta-row'});
+ const medal=doc('div',{class:'war-reward-badge'});
+ medal.append(doc('span',{},won?'✦ 战利封赏':'◇ 案卷留痕'),doc('strong',{},reward?'+'+reward+' 枚暗阁密令':'本局不记伪折'));
+ const squadRow=doc('div',{class:'war-squad-strip'});
+ const mvpMap={xielin:'media/gacha/card_6star_xielin_bloodsnow.png',peiyanqing:'media/gacha/card_6star_peiyanqing_brokenchain.png',lizheng:'01_角色设定图/02_厉峥_赤枭_常态定妆_v1.png',huozhenbei:'01_角色设定图/05_霍镇北_玄甲_常态定妆_v1.png'};
+ for(const id of save.formation){
+  const p=D.people[id];if(!p)continue;
+  const chip=doc('div',{class:'war-squad-chip'});
+  chip.append(picture(mvpMap[id]||p.portrait,'war-chip-img'),doc('span',{},p.name));
+  squadRow.append(chip);
+ }
+ meta.append(medal,squadRow);
+ left.append(meta);
  const actions=doc('div',{class:'edict-actions'});
  const into=button('进雪夜暖阁','battle-chamber',()=>navigate('chamber'));into.classList.add('gold');
  actions.append(into,button('再过朱门','reform',beginWar),button('回暗阁总控','result-home',()=>navigate('edict')));
- el.append(actions);deck.replaceChildren(el);
+ left.append(actions);
+
+ const right=doc('div',{class:'war-mvp-stage','aria-hidden':'true'});
+ const mvpId=save.formation[0]||'xielin';
+ const mvpArt=won?(mvpMap[mvpId]||'media/gacha/card_6star_xielin_bloodsnow.png'):'media/gacha/card_6star_peiyanqing_brokenchain.png';
+ right.append(picture(mvpArt,'war-mvp-art'),doc('div',{class:'war-seal-stamp'},won?'捷':'退'));
+ const cap=doc('div',{class:'war-mvp-cap'});
+ cap.append(doc('small',{},won?'本战首功':'断后掩护'),doc('strong',{},D.people[mvpId]?.name||'谢凛'));
+ right.append(cap);
+
+ el.append(left,right);deck.replaceChildren(el);
  const h=el.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true});
 }
 function warm(){

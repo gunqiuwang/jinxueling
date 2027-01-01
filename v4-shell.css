@@ -10,12 +10,28 @@ body:has(.shell[data-route="chamber"]){overflow:hidden;height:100dvh}
 .shell[data-route="chamber"] .mast,
 .shell[data-route="chamber"] .primary,
 .shell[data-route="chamber"] .colophon{display:none!important}
-/* Flagship Gacha Banner (玄衣敕令) visual elevation */
+
+/* Native Full-Bleed Game Client Shell (eliminates webpage margins, boxed frames, and admin-bar feel) */
+body{background:#090b10!important;overflow-x:hidden}
+.shell{width:100vw!important;max-width:none!important;min-height:100dvh;height:100dvh;margin:0!important;padding:0!important;display:flex;flex-direction:column;overflow:hidden;background:#090b10}
+.mast{padding:7px 26px!important;background:linear-gradient(180deg,rgba(8,9,14,.94),rgba(12,11,17,.82));border-bottom:1px solid rgba(205,167,108,.20);z-index:10}
+.mast-name strong{font-size:1.05rem!important}
+.mast-rank strong{font-size:.9rem!important;color:#edd09d}
+.mast-tools button{min-height:30px!important;border-radius:3px!important;background:rgba(24,18,22,.82)!important;border:1px solid rgba(205,167,108,.36)!important}
+.primary{background:linear-gradient(90deg,rgba(12,14,20,.92),rgba(18,13,18,.92) 50%,rgba(22,13,18,.92))!important;border-block:0!important;border-bottom:1px solid rgba(205,167,108,.28)!important;padding:0 18px}
+.primary button{min-height:40px!important;border-right:0!important;background:transparent!important;transition:color .16s,background .16s}
+.primary button strong{font-size:1rem!important;letter-spacing:.14em}
+.primary button[aria-current=page]{background:linear-gradient(0deg,rgba(116,38,34,.55),transparent 85%)!important;box-shadow:inset 0 -2px #eab96e!important;color:#fff0cc!important}
+#deck{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0!important;margin:0!important;border:0!important;background:#090b10}
+.colophon{position:fixed;left:22px;right:22px;bottom:8px;padding:0!important;margin:0!important;border:0!important;background:transparent!important;pointer-events:none;z-index:12;opacity:.75}
+.colophon a{pointer-events:auto;padding:2px 8px;border-radius:3px;background:rgba(10,10,14,.62);border:1px solid rgba(205,167,108,.28)}
+
+/* Flagship Gacha Banner (玄衣敕令) full-bleed elevation */
 .edict-screen.edict-luxury{
- position:relative;overflow:hidden;min-height:min(590px,calc(100dvh - 165px));
- background:linear-gradient(100deg,rgba(11,10,16,.92) 0%,rgba(19,13,20,.78) 46%,rgba(12,13,20,.52) 100%),
+ position:relative;overflow:hidden;min-height:100%;height:100%;padding:clamp(22px,4vw,54px) clamp(26px,5vw,76px)!important;
+ background:linear-gradient(100deg,rgba(10,9,15,.90) 0%,rgba(17,12,18,.74) 46%,rgba(11,12,19,.46) 100%),
   url("./media/art/stage_zhumen_snow.png") center/cover no-repeat!important;
- border:1px solid rgba(205,167,108,.42)!important;box-shadow:inset 0 0 90px rgba(0,0,0,.78),0 14px 40px rgba(0,0,0,.55);
+ border:0!important;box-shadow:inset 0 0 110px rgba(0,0,0,.82);
  align-items:center;gap:24px
 }
 .edict-up-pill{display:inline-flex;align-items:center;gap:10px;margin:6px 0 18px;padding:6px 14px;border:1px solid rgba(226,184,116,.55);border-left:3px solid #e6b868;background:linear-gradient(90deg,rgba(78,24,28,.78),rgba(20,14,20,.65));border-radius:3px}
@@ -37,4 +53,35 @@ body:has(.shell[data-route="chamber"]){overflow:hidden;height:100dvh}
 .edict-up-card .up-cap strong{font-size:18px;letter-spacing:.14em;color:#fff3d6;text-shadow:0 2px 8px #000}
 .edict-up-card .up-cap small{font-size:11.5px;letter-spacing:.12em;color:#e4c07e}
 .summon-card[data-rank="6"]{border:1.5px solid #f3ce84!important;box-shadow:0 0 22px rgba(240,192,98,.42),0 10px 26px rgba(0,0,0,.85)!important}
+
+/* Cinematic Battle Victory / Defeat Settlement Screen */
+.war-report.war-cinema{
+ width:100%;min-height:100%;height:100%;padding:clamp(24px,4vw,56px) clamp(28px,6vw,84px)!important;
+ display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);align-items:center;gap:36px;overflow:hidden;
+ background:linear-gradient(102deg,rgba(9,10,15,.92) 0%,rgba(16,11,17,.78) 52%,rgba(12,11,18,.42) 100%),
+  url("./media/art/stage_25d_courtyard.png") center/cover no-repeat!important;
+ box-shadow:inset 0 0 120px rgba(0,0,0,.85)
+}
+.war-report-copy{display:flex;flex-direction:column;gap:18px;z-index:2}
+.war-report-copy h1{margin:0;font-size:clamp(2.6rem,5.2vw,4.5rem)!important;letter-spacing:.14em;color:#ffe6b4;text-shadow:0 4px 24px rgba(0,0,0,.9),0 0 32px rgba(224,158,76,.28)}
+.war-meta-row{display:flex;flex-direction:column;gap:14px;margin:4px 0}
+.war-reward-badge{display:inline-flex;align-items:center;gap:14px;width:max-content;padding:10px 18px;border:1px solid rgba(232,190,114,.55);border-left:3px solid #f0c470;border-radius:4px;background:linear-gradient(90deg,rgba(96,30,28,.82),rgba(18,13,18,.78));box-shadow:0 8px 24px rgba(0,0,0,.55)}
+.war-reward-badge span{font-size:12px;letter-spacing:.14em;color:#e4be7a}
+.war-reward-badge strong{font-size:17px;letter-spacing:.08em;color:#fff4d8}
+.war-squad-strip{display:flex;gap:10px;flex-wrap:wrap}
+.war-squad-chip{display:flex;align-items:center;gap:8px;padding:5px 11px 5px 5px;border-radius:4px;background:rgba(12,14,20,.78);border:1px solid rgba(205,167,108,.34);backdrop-filter:blur(6px)}
+.war-chip-img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:1px solid rgba(228,190,120,.65)}
+.war-squad-chip span{font-size:13px;letter-spacing:.08em;color:#eed9b6}
+.war-mvp-stage{position:relative;height:min(540px,74dvh);display:flex;align-items:center;justify-content:center;z-index:2}
+.war-mvp-art{height:100%;max-width:100%;object-fit:cover;object-position:50% 15%;border-radius:8px;border:1.5px solid rgba(235,198,128,.65);box-shadow:0 24px 64px rgba(0,0,0,.92),0 0 36px rgba(212,142,68,.24)}
+.war-seal-stamp{position:absolute;top:16px;right:16px;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font:700 30px/1 var(--serif);color:#fff0c6;background:radial-gradient(circle at 38% 30%,#9e262e,#451016 70%);border:2px solid #f0cf8b;box-shadow:0 8px 24px rgba(0,0,0,.85);transform:rotate(8deg)}
+.war-mvp-cap{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);padding:6px 18px;border-radius:99px;background:rgba(10,10,15,.82);border:1px solid rgba(224,182,110,.55);display:flex;align-items:center;gap:10px;backdrop-filter:blur(6px)}
+.war-mvp-cap small{font-size:11px;letter-spacing:.14em;color:#d6b174}
+.war-mvp-cap strong{font-size:15px;letter-spacing:.14em;color:#fff2d4}
+
+/* Full-Bleed Roster Gallery (暗阁名录) */
+.roster-screen{padding:18px clamp(20px,4vw,56px) 38px!important;min-height:100%;background:linear-gradient(108deg,rgba(10,10,16,.92) 0%,rgba(16,13,20,.78) 54%,rgba(10,11,16,.62) 100%),url("./media/art/stage_zhumen_snow.png") center/cover no-repeat!important}
+.actor-file{background:rgba(14,12,18,.58)!important;border:1px solid rgba(205,167,108,.30)!important;border-radius:8px;backdrop-filter:blur(8px);padding:18px!important}
+
+@media(max-width:860px){.war-report.war-cinema{grid-template-columns:1fr}.war-mvp-stage{height:300px}}
 @media(max-width:590px){#storage-status{max-width:155px}.edict-fan{width:290px;height:330px}.edict-up-card{width:176px;height:270px}}
