@@ -141,7 +141,7 @@ function makeMovie(payload,done){
  const resume=()=>{reelOpen=false;audio?.duck?.(false);if(e===routeEpoch&&running)settle();};
  effect.then(resume,resume);return effect;
 }
-let warMode='v5', warStage='s1';
+let warMode='v4', warStage='s1';
 function showV5War(){
  if(route!=='war')return;
  running=true;returnReceipt=null;field.replaceChildren();showField(true);field.focus({preventScroll:true});

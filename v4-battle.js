@@ -8,7 +8,7 @@ prewarmImpactType();
 const g=window.JinxV4Core.create(o.roster,o.variants),s=g.s;
 const n=(tag,cl,p)=>{let e=document.createElement(tag);if(cl)e.className=cl;p?.append(e);return e}; const b=(p,t,f)=>{const e=n('button','',p);e.type='button';e.textContent=t;e.onclick=f;return e};
 const path=p=>o.assets?.path?.(p)||(o.assets?.has?.(p)?p:'');
-const portrait=id=>{const D=window.JinxV2,style=D?.styles?.[o.variants?.[id]];return o.assets?.portrait?.(id,{styleId:o.variants?.[id]})||path(style?.art||style?.image||style?.portrait||D?.people?.[id]?.portrait||'')||''};
+const portrait=id=>{const P={xielin:'media/gacha/card_6star_xielin_bloodsnow.png',peiyanqing:'media/gacha/card_6star_peiyanqing_brokenchain.png',wuming:'media/gacha/card_6star_wuming_unveiled.png',lizheng:'01_角色设定图/02_厉峥_赤枭_常态定妆_v1.png',huozhenbei:'01_角色设定图/05_霍镇北_玄甲_常态定妆_v1.png'};if(P[id])return P[id];const D=window.JinxV2,style=D?.styles?.[o.variants?.[id]];return o.assets?.portrait?.(id,{styleId:o.variants?.[id]})||path(style?.art||style?.image||style?.portrait||D?.people?.[id]?.portrait||'')||''};
 const stage=n('section','jx3-arena',root),world=n('div','jx3-world',stage);
 const bg=path('media/art/stage_25d_courtyard.png')||path('media/art/stage_zhumen_snow.png');if(bg)world.style.backgroundImage='url('+JSON.stringify(bg)+')';
 const tl=n('aside','jx3-time',stage);b(tl,'‹ 暗阁',()=>o.onExit?.());const tt=n('span','',tl);
@@ -20,6 +20,10 @@ let playing=true,movie=false,pausing=false,auto=false,movieTimeout,index=0,cost=
 const speed=b(rt,'» 1×',()=>{sp=3-sp});const ab=b(rt,'自 动',()=>{auto=!auto});const pb=b(rt,'Ⅱ',()=>{pausing=!pausing;audio?.pause?.(pausing)});
 const hud=n('aside','jx3-hand',stage);const orb=n('div','jx3-cost',hud),count=n('strong','',orb),costLabel=n('small','',orb);costLabel.textContent='COST';const gems=n('div','jx3-gems',orb);for(let i=0;i<10;i++)n('i','',gems);
 const h=n('div','jx3-cards',hud),cancel=b(hud,'取消',()=>select(-1));cancel.className='jx3-cancel';
+const aimSvg=document.createElementNS('http://www.w3.org/2000/svg','svg');aimSvg.setAttribute('class','jx3-aim-svg');aimSvg.setAttribute('aria-hidden','true');
+const aimPath=document.createElementNS('http://www.w3.org/2000/svg','path');aimPath.setAttribute('class','jx3-aim-path');
+const aimDot=document.createElementNS('http://www.w3.org/2000/svg','circle');aimDot.setAttribute('class','jx3-aim-dot');aimDot.setAttribute('r','7');
+aimSvg.append(aimPath,aimDot);aimSvg.style.display='none';stage.append(aimSvg);
 const hint=n('div','jx3-hint',stage);hint.setAttribute('aria-live','polite');
 const img=(p,cl)=>{const e=n('img',cl,p);e.alt='';e.draggable=false;return e};
 function setText(e,v){if(e.textContent!==v)e.textContent=v} const at=(e,x,y)=>{if(e._lastX===x&&e._lastY===y)return;e._lastX=x;e._lastY=y;e.style.left=x*100+'%';e.style.top=y*100+'%';e.style.zIndex=String(2+Math.round(y*12))};
@@ -34,9 +38,9 @@ const pic=img(e,'');const src=id==='cover'?path('media/art/cover_screen.png'):po
 e.addEventListener('pointerdown',ev=>{if(ev.button!==0||movie||pausing||cost+1e-6<c)return;drag={i,x:ev.clientX,y:ev.clientY,p:ev.pointerId};});
 return e});
 function select(i){if(i>=0&&(movie||pausing||s.result||cost+1e-6<cards[i][1]))return false;selected=i;return true}
-const release=ev=>{if(!drag||ev.pointerId!==drag.p)return;const d=drag;drag=null;if(Math.hypot(ev.clientX-d.x,ev.clientY-d.y)<12)return;const e=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.jx3-unit');const i=e&&stage.contains(e)?Number(e.dataset.slot):-1;if(i>=0)resolve(d.i,i);else select(-1);elements[d.i].dataset.drag='1';setTimeout(()=>{elements[d.i].dataset.drag='0'},0)};
-const pm=ev=>{if(drag&&drag.p===ev.pointerId&&Math.hypot(ev.clientX-drag.x,ev.clientY-drag.y)>12)select(drag.i)};document.addEventListener('pointermove',pm);
-const pc=()=>{drag=null;select(-1)};document.addEventListener('pointerup',release);document.addEventListener('pointercancel',pc);
+const release=ev=>{if(!drag||ev.pointerId!==drag.p)return;const d=drag;drag=null;aimSvg.style.display='none';if(Math.hypot(ev.clientX-d.x,ev.clientY-d.y)<12)return;const e=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.jx3-unit');const i=e&&stage.contains(e)?Number(e.dataset.slot):-1;if(i>=0)resolve(d.i,i);else select(-1);elements[d.i].dataset.drag='1';setTimeout(()=>{elements[d.i].dataset.drag='0'},0)};
+const pm=ev=>{if(!drag||drag.p!==ev.pointerId)return;if(Math.hypot(ev.clientX-drag.x,ev.clientY-drag.y)>12){select(drag.i);const r=stage.getBoundingClientRect(),cr=elements[drag.i].getBoundingClientRect(),x0=cr.left+cr.width/2-r.left,y0=cr.top+10-r.top,x1=ev.clientX-r.left,y1=ev.clientY-r.top,cx=(x0+x1)/2,cy=Math.min(y0,y1)-Math.max(46,Math.abs(x1-x0)*.16);const hit=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.jx3-unit');aimPath.setAttribute('d',`M ${x0.toFixed(1)} ${y0.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`);aimPath.classList.toggle('is-locked',!!(hit&&stage.contains(hit)));aimDot.setAttribute('cx',x1.toFixed(1));aimDot.setAttribute('cy',y1.toFixed(1));aimSvg.style.display='block';}};document.addEventListener('pointermove',pm);
+const pc=()=>{drag=null;aimSvg.style.display='none';select(-1)};document.addEventListener('pointerup',release);document.addEventListener('pointercancel',pc);
 const audio=o.audio||window.JinxV4Audio?.create?.({enabled:o.sound});const ownAudio=!o.audio;
 const unlock=()=>{if(ownAudio)audio?.start?.();audio?.unlock?.()};stage.addEventListener('pointerdown',unlock,{once:true});
 const fx=window.JinxV4VFX?.mount?.(stage,{reduced:o.reduced,audio});
