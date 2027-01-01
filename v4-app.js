@@ -85,20 +85,42 @@ function gachaResults(){
  el.append(cards);return el;
 }
 function scrollResults(){const q=deck.querySelector('.edict-result');if(q){q.setAttribute('tabindex','-1');q.focus({preventScroll:true});}}
+let gachaFocus=0;
+const upPool=[
+ {id:'xielin_bloodsnow',name:'谢凛',title:'血衣缚雪',tag:'✦ 六星限定 · 行刺',quote:'「殿下要罚要赏，谢凛绝不躲。」',art:'media/gacha/card_6star_xielin_bloodsnow.png'},
+ {id:'peiyanqing_brokenchain',name:'裴砚清',title:'断链失控',tag:'✦ 六星限定 · 特攻',quote:'「扯断这根金链，臣便彻底失控了。」',art:'media/gacha/card_6star_peiyanqing_brokenchain.png'},
+ {id:'wuming_unveiled',name:'无名',title:'掀纱露颜',tag:'✦ 六星限定 · 操盘',quote:'「纱既掀开了，殿下想罚我……还是想留我？」',art:'media/gacha/card_6star_wuming_unveiled.png'},
+];
 function drawScreen(){
- const el=doc('section',{class:'edict-screen','aria-label':'玄衣敕令抽卡'}),intro=doc('section',{class:'edict-brief'});
- const back=D.assets.path('media/gacha/edict_card_back.png'),right=doc('div',{class:'edict-treatment','aria-hidden':'true'});
- if(back)right.append(picture(back,'real-edict'));else right.append(doc('div',{class:'wax-card'},'敕'));
- const note=label('玄衣暗阁 · 密令司','玄衣敕令','你点哪一个名字，今夜就由谁踏进朱门。');
+ const el=doc('section',{class:'edict-screen edict-luxury','aria-label':'玄衣敕令抽卡'}),intro=doc('section',{class:'edict-brief'});
+ const cur=upPool[gachaFocus]||upPool[0];
+ const note=label('玄衣暗阁 · 永晦限定敕令','玄衣敕令',cur.quote);
+ const upPill=doc('div',{class:'edict-up-pill'});
+ upPill.append(doc('span',{class:'up-tag'},cur.tag),doc('strong',{},cur.name+' · '+cur.title));
  const stations=doc('div',{class:'edict-actions'});
  for(const [n,act,txt] of [[1,'draw-one','单召 · 1 枚'],[10,'draw-ten','十连敕令 · 10 枚']]){
   const b=button(txt,act,()=>summon(n));if(n===10)b.classList.add('gold');
   b.disabled=save.edicts<n||drawOpen;stations.append(b);
  }
+ const pityWrap=doc('div',{class:'edict-pity-bar'}),pityFill=doc('i',{});pityFill.style.width=(save.pity*10)+'%';pityWrap.append(pityFill);
  const terms=doc('div',{class:'edict-terms'});
- terms.append(doc('p',{class:'pity-track'},'六星保底　'+save.pity+'/10'),doc('p',{},'六星单召基础 8%，至多 10 抽保底。新风格优先。'),
-     doc('p',{},'密令仅由开局、通关免费获得，无购买或兑现。'));
- intro.append(note,stations,terms);el.append(intro,right);
+ terms.append(doc('p',{class:'pity-track'},'六星保底进度　'+save.pity+' / 10'),pityWrap,doc('p',{},'六星基础 8%，至多 10 抽必出限定六星（新风格优先）。'));
+ intro.append(note,upPill,stations,terms);
+
+ const right=doc('div',{class:'edict-showcase'});
+ const fan=doc('div',{class:'edict-fan'});
+ upPool.forEach((u,idx)=>{
+  const c=button('','pick-up-'+idx,()=>{gachaFocus=idx;drawScreen();});
+  c.className='edict-up-card'+(idx===gachaFocus?' is-active':'');
+  c.dataset.pos=String((idx-gachaFocus+3)%3);
+  c.append(picture(u.art,'up-art'),doc('span',{class:'up-badge'},'✦ 六星'));
+  const cap=doc('span',{class:'up-cap'});cap.append(doc('strong',{},u.name),doc('small',{},u.title));
+  c.append(cap);fan.append(c);
+ });
+ const back=D.assets.path('media/gacha/edict_card_back.png');
+ if(back){const sealCard=picture(back,'edict-seal-back');sealCard.setAttribute('aria-hidden','true');right.append(sealCard);}
+ right.append(fan);
+ el.append(intro,right);
  if(save.lastDraw.length)el.append(gachaResults());
  deck.replaceChildren(el);
 }

@@ -23,6 +23,8 @@ window.JINX_V3_FILE_INDEX={
     "media/flow/ult_peiyanqing.mp4",
     "media/flow/ult_wuming.mp4",
     "media/flow/ult_xielin.mp4",
+    "media/flow/ult_lizheng.mp4",
+    "media/flow/ult_huozhenbei.mp4",
     "media/gacha/card_6star_peiyanqing_brokenchain.png",
     "media/gacha/card_6star_wuming_unveiled.png",
     "media/gacha/card_6star_xielin_bloodsnow.png",

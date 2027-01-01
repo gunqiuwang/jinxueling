@@ -57,7 +57,7 @@ cost-=fee;selected=-1;cool=s.t+85;
 if(id==='cover'){let set=s.squad.some((a,k)=>a.hp&&s.covers[k]&&!a.cover);s.squad.forEach((a,k)=>{const target=!!(set&&a.hp&&s.covers[k]);if(a.cover!==target){a.cover=target;stepFx(k)}});return true}
 if(to==='敌')s.focus=target===4?'enemy_guard':'enemy_marshal';
 const doCast=()=>{if(playing)g.cast(id,target)};
-if(id==='huozhenbei' || auto || !o.onMovie){doCast();return true}
+if(auto || !o.onMovie){doCast();return true}
 movie=true;let sent=false;const finish=()=>{if(sent||!playing)return;sent=true;clearTimeout(movieTimeout);doCast();movie=false;last=performance.now();acc=0};movieTimeout=setTimeout(finish,13500);try{o.onMovie({id,name:M[id],portrait:portrait(id),styleId:o.variants?.[id],kind:'ult'},finish)}catch{finish()}return true}
 function draw(now){
 const broken=s.t<s.until,seconds=Math.ceil((3600-s.t)/60);const ev=s.events.slice(index);index=s.events.length;
